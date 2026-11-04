@@ -33,6 +33,7 @@ Run everything from the repo root (paths like `evidence/tip/...` are relative).
 
 | Path | What |
 |---|---|
+| `tools/colony_agent.py` | Muse Spark as critic of SAM 3.1: tool loop, called by `colony_cycle.py --agent`. Offline: `tools/offline_page.py`, `docs/offline_demo_guide.md`. Not yet run on the arm: dry-run and watch the first time |
 | `tools/well_servo.py` | **current tool.** Camera-guided placing per well. Constants at the top (poses, heights, gates, band geometry) |
 | `tools/test_well_servo.py` | offline replay test of the tip measurement on saved frames. Run after any detector change |
 | `tools/plate_rig.py` | camera poses + plate pose from the paper grid; `well("E12")` = well centre in sheet mm (z down, negative = up) |
