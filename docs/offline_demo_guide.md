@@ -39,10 +39,8 @@ The log shows every tool call and reason, including the SAM prompt Spark words f
 | 3 | A plate half in shadow |
 | 4 | A lawn: refused outright, though SAM marked it |
 | 9 to 12 | Crowded plates: refused |
-| 17 | Phone photo with dense patches and glare |
-| 18 | Phone photo where Spark's own SAM prompt finds 10 new marks |
 
-Plates 1 to 14 come from the rig's overhead camera, and some show the same plate in different light. Plates 15 to 20 are phone photos of other plates, and their sizes are estimates.
+All plates come from the rig's overhead camera, and some show the same plate in different light.
 
 ## Recorded or live
 

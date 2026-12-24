@@ -1,6 +1,6 @@
 """The colony decision without the robot: saved dish photos and their saved SAM 3.1 detections, then the real Muse Spark tool-calling loop.
 It needs no GPU, robot or camera. With MODEL_API_KEY (from dev.meta.ai) it calls Muse Spark live; without a key it replays a recorded run of the same loop.
-usage: python tools/offline_demo.py [PLATE 1-20] [--replay] [--n 3]
+usage: python tools/offline_demo.py [PLATE 1-14] [--replay] [--n 3]
 Writes evidence/offline_result_<PLATE>.jpg: SAM's marks grey, the ones the critic struck with a red cross, its choices yellow, numbered in picking order."""
 import json
 import os

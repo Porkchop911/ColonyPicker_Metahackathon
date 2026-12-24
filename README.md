@@ -48,7 +48,7 @@ The tip tracking is image differencing, not a learned model.
 | Full loop from the page | 3 colonies -> 3 sample wells -> disinfect -> rinse, about 10 minutes |
 | Wells | 5 used wells entered 3 of 3 shuffled passes, checked by photo |
 | SAM | Dish found with score 0.93-0.98. On dense plates, 113-181 colonies ringed per dish, not every colony |
-| Critic | 20 saved plates: refused the 9 lawn, hazy or crowded rig views, and chose colonies on the other 11, tuning SAM's prompt on each |
+| Critic | 14 saved plates from the rig: refused the 9 lawn, hazy or crowded views, and chose colonies on the other 5, tuning SAM's prompt on each |
 
 **Known limits.** The last drop still scatters by about 1-2 mm, so colonies of 3-4 mm are hit reliably and 2 mm colonies give a mix of hits, edge hits and misses.
 Well positions are calibrated to one physical setup and must be redone if the plate, robot or cameras move. The arm reaches columns 7-12 of the plate from this position. Details:
@@ -58,14 +58,14 @@ Well positions are calibrated to one physical setup and must be redone if the pl
 
 ### Offline demo, no robot
 
-This runs the Muse Spark critic on 20 saved plates with their saved SAM 3.1 detections: 14 dish views from the rig and 6 phone photos of other plates, whose mm scale is estimated from the plate type. It needs no GPU, robot or camera.
+This runs the Muse Spark critic on 14 saved dish views from the rig, with their saved SAM 3.1 detections. It needs no GPU, robot or camera.
 
 On Windows, double-click `start_offline_demo.bat`. It opens the demo page without the robot. Pick a dish photo and press **Start**, and the critic runs in front of you, as a recorded run or live with a key. The [guide](docs/offline_demo_guide.md) has the details. Elsewhere, or for the terminal version:
 
 ```bash
 pip install opencv-python numpy
 python tools/offline_page.py                          # the page
-python tools/offline_demo.py 1 --replay               # a recorded run, no key needed: 1 clean plate, 4 lawn, 1-20 all work
+python tools/offline_demo.py 1 --replay               # a recorded run, no key needed: 1 clean plate, 4 lawn, 1-14 all work
 MODEL_API_KEY=... python tools/offline_demo.py 1      # the same loop live, key from dev.meta.ai
 ```
 

@@ -35,7 +35,7 @@ def page():
     html = open('tools/demo_page.html', encoding='utf-8').read()
     thumbs_html = ''.join(f'<button class="thumb" id="p{n}" onclick="act(\'load-{n}\')"><img src="/img/thumb-{n}" alt="plate {n}"><span>{n}</span></button>' for n in PLATES)
     control = (f'<section class="card"><h2>Pick a picture, then press Start</h2><div class="thumbs">{thumbs_html}</div>'
-               '<div class="cap">1, 2, 3, 13, 14: clean colonies from the rig. 4: a lawn. 5-12: hazy or crowded. 15-20: phone photos, scale estimated.</div>'
+               '<div class="cap">1, 2, 3, 13, 14: clean colonies from the rig. 4: a lawn. 5-12: hazy or crowded.</div>'
                '<div class="btns two"><button class="primary" style="grid-column:1/-1" onclick="act(\'start\')">Start</button><button id="m-recorded" class="mode" onclick="act(\'mode-recorded\')">Recorded run</button>'
                f'<button id="m-live" class="mode" onclick="act(\'mode-live\')"{"" if HAS_KEY else " disabled"}>Live Muse Spark</button></div>'
                f'<div class="cap">{"Live calls the Meta API." if HAS_KEY else "Live needs MODEL_API_KEY from dev.meta.ai."} Grey: SAM 3.1 marks. Blue: being looked at. Red: struck. Yellow: chosen. No robot here: nothing moves.</div><input id="agar" type="hidden"></section>')
