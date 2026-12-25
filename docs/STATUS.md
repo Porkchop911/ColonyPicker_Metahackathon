@@ -105,7 +105,7 @@ file rather than writing another handover.
 
 No folders outside the repo · be brief · stop with the power switch · SAM 3.1 for targets ·
 no open-loop low poses · watch long runs with a stall watchdog · the roll rules in §1 · never run
-`highwonder_rework/deploy/sync.ps1`.
+`DOZorin/deploy/sync.ps1`.
 
 ## 7. Housekeeping worth doing
 

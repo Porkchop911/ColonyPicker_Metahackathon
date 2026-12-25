@@ -6,7 +6,7 @@ Repo root = cwd; all paths relative to it. Sources: `CLAUDE.md`, `docs/demo_runb
 `tools/demo_server.py`, `tools/colony_cycle.py`, `tools/colony_pick.py`, `tools/well_tour.py`, `tools/record_cams.py`,
 `tools/rig_io.py`, `start_demo.bat`, `evidence/tip/demo_wells.json`, `evidence/tip/cycle_pick_0.log`.
 
-`P` = `D:\robot\highwonder_rework\.worktrees\hackathon\.venv\Scripts\python.exe` (robot Python, has `sam3`).
+`P` = `.venv/Scripts/python.exe` (robot Python, has `sam3`).
 
 ## 0. Safety rules (verbatim from CLAUDE.md)
 
@@ -18,7 +18,7 @@ Repo root = cwd; all paths relative to it. Sources: `CLAUDE.md`, `docs/demo_runb
    live process tree holds `evidence/tip/arm.lock`. Never hand the user a run command while your own run is moving.
 4. **Dry-run first.** Any new or edited motion code runs `--dry` (simulated arm) before the robot.
 5. **Moves go through `well_reach.jgo`** (small interpolated pieces). Never send one big raw move.
-6. Do not run `highwonder_rework/deploy/sync.ps1`. No e-stop exists; do not add one.
+6. Do not run `DOZorin/deploy/sync.ps1`. No e-stop exists; do not add one.
 7. If the user's answer about safety is unclear, ask again. Do not proceed.
 
 Cookbook additions: the page's **Park** is not the forbidden PARK (it is `bg_refresh.py --no-plate`, a raised vertical

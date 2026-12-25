@@ -45,8 +45,8 @@ aim mechanism (stays as a manual override).
 
 Never command from readback (servo 2 settles ~11–16 pulses short rising). Close browser tabs holding
 the UGREENs before a run. `tools/arm_park.py` after the session. Never run
-`highwonder_rework/deploy/sync.ps1`. Venv:
-`D:/robot/highwonder_rework/.worktrees/hackathon/.venv/Scripts/python.exe`. Fresh dot each touch;
+`DOZorin/deploy/sync.ps1`. Venv:
+`.venv/Scripts/python.exe`. Fresh dot each touch;
 no touches near old ink. `evidence/regress_out/` is scratch and may be deleted.
 
 ## Results log

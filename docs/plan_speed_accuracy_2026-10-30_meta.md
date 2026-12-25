@@ -132,8 +132,8 @@ scratch, and `--out` must be an existing folder or every replay crashes before r
 
 Hard constraints carried over: never command from readback (servo 2 settles ~11 pulses short rising);
 close browser tabs holding the UGREENs before a run; `tools/arm_park.py` after; do not run
-`highwonder_rework/deploy/sync.ps1`; venv is
-`D:/robot/highwonder_rework/.worktrees/hackathon/.venv/Scripts/python.exe`; nothing is committed
+`DOZorin/deploy/sync.ps1`; venv is
+`.venv/Scripts/python.exe`; nothing is committed
 until the user says so.
 
 ---

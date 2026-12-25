@@ -202,7 +202,7 @@ next move**. Actions other than a run cannot be stopped midway.
    (`model_jab.py`) the placer; both carry dozens of magic constants. The tuning history is in
    `docs/history/`, not in code comments.
 5. **Vendored code is not editable here** (`hwr_kinematics.py` verbatim from
-   `Porkchop911/DOZorin`, `hwr_driver_node.py` from `highwonder_rework`). Changes
+   `Porkchop911/DOZorin`, `hwr_driver_node.py` from `DOZorin`). Changes
    must be made in the source repo and re-vendored.
 6. **`arm_to_start.py`, `arm_park.py`, `teach.py` have no `if __name__ == "__main__"` guard** —
    importing them executes them. Never import these three.

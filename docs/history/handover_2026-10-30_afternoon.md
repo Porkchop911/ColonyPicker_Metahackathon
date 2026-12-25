@@ -104,7 +104,7 @@ Baseline segments for step timing: startup 47 s (`pose0` snap 15.5 s; failed sid
 |---|---|
 | `tools/model_jab.py` | arm-view dots: "dot" fallback at dark 0.85 when "black dot" finds none (sunlit view: tie had 0 dots); overhead `teal_tip`: blob must sit on paper (median gray under it > 110: the keyboard box's teal line art took the tip twice) and on the final arc only within 60 px of the last tip; `CONTACT_EXTRA` 3 -> 6 (touch stopped in the air at 3); `tie-inputs` log row |
 | `tools/teach.py` (new) | hand-guided teaching: servos limp, readback logged, keyframes. Torque back on = a position command (the board's "torque on" left them limp) |
-| `robot/hwr_driver_node.py` (new, vendored) | robot driver + `servo_torque` topic; deployed to `~/hwr/.../driver_node.py` (backup `.bak_20261030`). **Never run `highwonder_rework/deploy/sync.ps1`: the local repo still has the e-stop and is behind the robot** |
+| `robot/hwr_driver_node.py` (new, vendored) | robot driver + `servo_torque` topic; deployed to `~/hwr/.../driver_node.py` (backup `.bak_20261030`). **Never run `DOZorin/deploy/sync.ps1`: the local repo still has the e-stop and is behind the robot** |
 | `robot/servo_bridge.py` | `{"torque": {...}}` command (deployed) |
 | `tools/teleop.py` | gripper (servo 10) on the panel |
 | `tools/needle_grasp.py`, `tools/upright_dot_touch.py`, `tools/upright_side_touch.py` | EXPERIMENTAL, not working (below) |
@@ -279,7 +279,7 @@ servos at once**: the dot lies where the tip's camera ray meets the paper, ahead
 | `tip_descend.py` | `read`, `send`, `move`, `commanded()`, `go_start()`: commands never re-based on read-back. |
 | `tip_triangulate.py`, `rig_io.py`, `arm_touch.py`, `tip_motion.py` | Tip finders, stall-proof `snap_arm`, camera/bridge I/O, `auto_light`, base strafe `drive`. |
 
-Run with the worktree venv: `D:/robot/highwonder_rework/.worktrees/hackathon/.venv/Scripts/python.exe`.
+Run with the worktree venv: `.venv/Scripts/python.exe`.
 
 ## Robot start-up checklist
 

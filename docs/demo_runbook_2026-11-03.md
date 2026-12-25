@@ -36,7 +36,7 @@ python -c "import sys; sys.path.insert(0,'tools'); import well_reach as wr; prin
 
 ## Rehearsal (robot, ~15 min)
 
-`P` = `D:\robot\highwonder_rework\.worktrees\hackathon\.venv\Scripts\python.exe`, run from the repo root.
+`P` = `.venv/Scripts/python.exe`, run from the repo root.
 
 1. `P tools/test_colony_pick.py` -> `ok`.
 2. `P tools/colony_cycle.py --dry` -> the window shows the dish with numbered colonies and their wells. Check by eye:

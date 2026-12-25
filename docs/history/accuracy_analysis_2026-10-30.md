@@ -7,7 +7,7 @@ beyond tuning the constants of the current placer.
 
 ## Bottom line
 
-The largest accuracy gain will not come from tuning `GAIN`, `PAN_BACKLASH`, settle times or tolerance constants. The current placer in `D:/robot/ColonyPicker_Metahackathon/tools/model_jab.py` is still fundamentally **model-led**: `D:/robot/ColonyPicker_Metahackathon/tools/coarse_aim.py:59-75` solves inverse kinematics against the URDF-style model, `D:/robot/ColonyPicker_Metahackathon/tools/model_jab.py:401-402` reads the tip through one rigid `tip_cam`, and the arm-move branch at `D:/robot/ColonyPicker_Metahackathon/tools/model_jab.py:948-985` corrects mainly along `fwd` with fixed `GAIN = 0.35` from `D:/robot/ColonyPicker_Metahackathon/tools/model_jab.py:88`. That architecture can remove repeatable model bias, but its ceiling is set by backlash state, gravity sag, pan scatter, tip-depth error and arc/contact behaviour.
+The largest accuracy gain will not come from tuning `GAIN`, `PAN_BACKLASH`, settle times or tolerance constants. The current placer in `tools/model_jab.py` is still fundamentally **model-led**: `tools/coarse_aim.py:59-75` solves inverse kinematics against the URDF-style model, `tools/model_jab.py:401-402` reads the tip through one rigid `tip_cam`, and the arm-move branch at `tools/model_jab.py:948-985` corrects mainly along `fwd` with fixed `GAIN = 0.35` from `tools/model_jab.py:88`. That architecture can remove repeatable model bias, but its ceiling is set by backlash state, gravity sag, pan scatter, tip-depth error and arc/contact behaviour.
 
 The substantial improvement is to make the live loop **measure-led**:
 
@@ -18,13 +18,13 @@ The substantial improvement is to make the live loop **measure-led**:
 5. approach the final point from one canonical direction;
 6. treat the final wrist arc and ink contact as a separate measured landing problem.
 
-The repo already contains most of the primitives: `D:/robot/ColonyPicker_Metahackathon/tools/tip_descend.py:71-96` has a sheet-frame `Probe.state()` returning `(x, y, height)`, and `D:/robot/ColonyPicker_Metahackathon/tools/dot_servo.py:81-121` already tracks one chosen dot instead of re-acquiring targets. The direction should be to promote that measured-Jacobian style into the main placing/descent path, not to keep improving the model-only path indefinitely.
+The repo already contains most of the primitives: `tools/tip_descend.py:71-96` has a sheet-frame `Probe.state()` returning `(x, y, height)`, and `tools/dot_servo.py:81-121` already tracks one chosen dot instead of re-acquiring targets. The direction should be to promote that measured-Jacobian style into the main placing/descent path, not to keep improving the model-only path indefinitely.
 
 ## Why the current placer has an accuracy ceiling
 
 ### 1. Pan is too coarse and too variable to be a final-accuracy actuator
 
-`D:/robot/ColonyPicker_Metahackathon/tools/model_jab.py:75` records the problem directly: `PAN_SIGMA_MM = 4.0`, with realised pan response spanning roughly `-0.8..19.5 mm/pulse` over logged steps. Roll is finer — `ROLL_MM = 0.42` at `D:/robot/ColonyPicker_Metahackathon/tools/model_jab.py:72` — but has `ROLL_DEADBAND = 1.5` pulses at `D:/robot/ColonyPicker_Metahackathon/tools/model_jab.py:73`, i.e. about `0.63 mm` of command can disappear before travel starts.
+`tools/model_jab.py:75` records the problem directly: `PAN_SIGMA_MM = 4.0`, with realised pan response spanning roughly `-0.8..19.5 mm/pulse` over logged steps. Roll is finer — `ROLL_MM = 0.42` at `tools/model_jab.py:72` — but has `ROLL_DEADBAND = 1.5` pulses at `tools/model_jab.py:73`, i.e. about `0.63 mm` of command can disappear before travel starts.
 
 That means a 1 mm-class final correction cannot be allocated naively across whichever joint the model chooses. Near the target, pan should normally be frozen unless the sideways error is large. Fine correction should be allocated preferentially to roll for small across-error and elbow/wrist for along/height, with pan treated as a coarse, high-uncertainty actuator.
 
@@ -36,7 +36,7 @@ A multivariable step is more principled: compute one joint increment from the fu
 
 ### 3. The model does not contain the physical error states that matter
 
-`D:/robot/ColonyPicker_Metahackathon/tools/hwr_kinematics.py:142-154` builds the camera pose from the kinematic chain only. The physical plant also contains:
+`tools/hwr_kinematics.py:142-154` builds the camera pose from the kinematic chain only. The physical plant also contains:
 
 - gear backlash and dead zone;
 - direction-dependent hysteresis;
@@ -52,11 +52,11 @@ Those effects are configuration-dependent. This matches the recent configuration
 
 ### 4. The existing joint calibration is not in the live path
 
-`D:/robot/ColonyPicker_Metahackathon/tools/arm_calibrate.py` fits shoulder/elbow offsets and writes `D:/robot/ColonyPicker_Metahackathon/evidence/tip/arm_offsets.json`, but nothing else in `tools/`, `docs/` or `robot/` reads that file. So calibration currently improves knowledge, not motion. Wiring it in would help the first model move, but by itself it will not solve backlash state, sag during the arc, or contact drag.
+`tools/arm_calibrate.py` fits shoulder/elbow offsets and writes `evidence/tip/arm_offsets.json`, but nothing else in `tools/`, `docs/` or `robot/` reads that file. So calibration currently improves knowledge, not motion. Wiring it in would help the first model move, but by itself it will not solve backlash state, sag during the arc, or contact drag.
 
 ### 5. Hover accuracy is not mark accuracy
 
-Even a perfect hover estimate does not guarantee a perfect ink mark. The final sequence in `D:/robot/ColonyPicker_Metahackathon/tools/model_jab.py:1128-1233` rotates the wrist in 3-pulse steps, then takes up to `CONTACT_EXTRA = 6` one-pulse steps from `D:/robot/ColonyPicker_Metahackathon/tools/model_jab.py:92`. The code itself notes that each pulse past contact drags the tip about `0.76 mm`. So the mark error contains at least three separate terms:
+Even a perfect hover estimate does not guarantee a perfect ink mark. The final sequence in `tools/model_jab.py:1128-1233` rotates the wrist in 3-pulse steps, then takes up to `CONTACT_EXTRA = 6` one-pulse steps from `tools/model_jab.py:92`. The code itself notes that each pulse past contact drags the tip about `0.76 mm`. So the mark error contains at least three separate terms:
 
 \[
 e_{\text{mark}} = e_{\text{place}} + e_{\text{arc landing}} + e_{\text{contact/drag}} + e_{\text{ink centroid}}
@@ -76,7 +76,7 @@ Maintain an explicit estimated state:
 - per-joint last direction and backlash state;
 - current local Jacobian estimate and its confidence.
 
-The target should not be re-identified from scratch after every move. Cross-camera dot pairing is the fragile operation; same-camera lattice/blob motion is the robust one. `D:/robot/ColonyPicker_Metahackathon/tools/tip_motion.py:60-73` already implements `lattice_offset()` for whole-square sheet shifts, and the probe in `D:/robot/ColonyPicker_Metahackathon/tools/tip_descend.py:71-96` avoids dot pairing by cutting the UGREEN tip ray at the arm-camera grid height.
+The target should not be re-identified from scratch after every move. Cross-camera dot pairing is the fragile operation; same-camera lattice/blob motion is the robust one. `tools/tip_motion.py:60-73` already implements `lattice_offset()` for whole-square sheet shifts, and the probe in `tools/tip_descend.py:71-96` avoids dot pairing by cutting the UGREEN tip ray at the arm-camera grid height.
 
 A robust estimator would therefore use:
 
@@ -118,7 +118,7 @@ where:
 - reversal of a loaded joint costs more than continuing in the same direction;
 - shoulder motion is penalised when it risks slip or large sag change.
 
-Step size should be governed by a trust region learned from the last move: if the arm realised only 40% of prediction, shrink; if it realised 90–110%, grow cautiously. That replaces the fixed `GAIN = 0.35` compromise at `D:/robot/ColonyPicker_Metahackathon/tools/model_jab.py:88`, which is simultaneously too timid in well-behaved configurations and too optimistic where the model is wrong.
+Step size should be governed by a trust region learned from the last move: if the arm realised only 40% of prediction, shrink; if it realised 90–110%, grow cautiously. That replaces the fixed `GAIN = 0.35` compromise at `tools/model_jab.py:88`, which is simultaneously too timid in well-behaved configurations and too optimistic where the model is wrong.
 
 ### Stop on predicted mark uncertainty, not on a point estimate
 
@@ -132,7 +132,7 @@ Practical rules for this arm:
 
 1. **Canonical final approach.** Always enter the final tolerance box from the same sheet-frame direction and from above. If the tip overshoots, do not immediately reverse one pulse; back out along the approach path far enough to re-take the gear slack, then re-approach.
 
-2. **Per-joint backlash maps.** Measure dead zone by commanding ± steps at multiple configurations and observing actual tip/joint response with the cameras. Fit `b_j(q, direction, load-sign)` rather than one global `PAN_BACKLASH = 5` from `D:/robot/ColonyPicker_Metahackathon/tools/model_jab.py:54`.
+2. **Per-joint backlash maps.** Measure dead zone by commanding ± steps at multiple configurations and observing actual tip/joint response with the cameras. Fit `b_j(q, direction, load-sign)` rather than one global `PAN_BACKLASH = 5` from `tools/model_jab.py:54`.
 
 3. **Take-up moves are part of the plan.** A reversal is not `+N` pulses; it is "move `-b_j` pulses to cross the dead zone, then move the desired amount, all while expecting no tip motion during the first part". The planner should know that the first pulses after reversal are intentionally non-productive.
 
@@ -158,7 +158,7 @@ You do not need true link masses and stiffnesses separately; identify the lumped
 
 Two cautions:
 
-- Fit only what the measurements can observe. `D:/robot/ColonyPicker_Metahackathon/tools/arm_calibrate.py` already discovered that pan offset trades against base yaw and wrist offset against tip position. More parameters without better excitation will produce a prettier fit and a worse arm.
+- Fit only what the measurements can observe. `tools/arm_calibrate.py` already discovered that pan offset trades against base yaw and wrist offset against tip position. More parameters without better excitation will produce a prettier fit and a worse arm.
 - Keep the residual model interpretable at first: joint zeros, tip vector, camera extrinsics, two or three gravity-compliance coefficients, backlash widths. Add flexible residual terms only after those are stable.
 
 Hand-eye calibration belongs in the same bundle. The simultaneous nonlinear AX=XB formulation is the most noise-robust of the classical options (arXiv:2311.12655), and in this codebase the real requirement is broader: jointly estimate camera extrinsics, `tip_cam` including depth, joint zeros and sheet/base transforms by minimising reprojection and ray-meet errors over many poses. In particular, **tip depth must be re-measured during placing**, not only tip direction after roll; at oblique viewing angles a depth error projects directly into sheet XY error.
@@ -180,7 +180,7 @@ Needle mechanics also matter. Keep the needle as normal to the paper as possible
 
 ## What the servo bridge can and cannot support
 
-`D:/robot/ColonyPicker_Metahackathon/robot/servo_bridge.py:69-80` exposes position targets with a duration, readback, camera snapshots, and on/off torque only. There is no velocity/acceleration profile control, no current/load telemetry and no following-error stream. So from the PC side, trajectory quality must be synthesised from sequenced setpoints:
+`robot/servo_bridge.py:69-80` exposes position targets with a duration, readback, camera snapshots, and on/off torque only. There is no velocity/acceleration profile control, no current/load telemetry and no following-error stream. So from the PC side, trajectory quality must be synthesised from sequenced setpoints:
 
 - split long moves into synchronised intermediate setpoints approximating an S-curve;
 - slow down geometrically as error shrinks;

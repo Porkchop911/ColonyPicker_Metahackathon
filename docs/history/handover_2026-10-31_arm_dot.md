@@ -3,7 +3,7 @@
 Branch `claude/mlp-servo-tip-mapping-61ee3b` (worktree `.claude/worktrees/mlp-servo-tip-mapping-61ee3b`), pushed at
 `d4b27e4`, open as PR https://github.com/Porkchop911/ColonyPicker_Metahackathon/pull/1 (54 commits into `main`, no CI).
 Plan and results: `docs/plan_2026-10-30_arm_calibration.md`.
-Run everything with `D:/robot/highwonder_rework/.worktrees/hackathon/.venv/Scripts/python.exe`.
+Run everything with `.venv/Scripts/python.exe`.
 
 ## Robot state right now (fix first)
 
@@ -54,4 +54,4 @@ away) and commands clamp at 999. A command after a hand rotation wound the gripp
 ## Standing user rules (memory)
 
 No folders outside the repo; be brief; stop with the power switch; SAM 3.1 for targets; no open-loop low poses;
-watch long runs with a stall watchdog; roll rules above; never run `highwonder_rework/deploy/sync.ps1`.
+watch long runs with a stall watchdog; roll rules above; never run `DOZorin/deploy/sync.ps1`.
