@@ -426,7 +426,7 @@ predictive placing (fewer confirming views), which is §6.
 - No changes to `tools/aim_touch.py` / `tools/dot_servo.py` behaviour (they
   share `sam_detect.detect`, which stays compatible).
 - The 0.5–1 mm touch-accuracy problem (post-touchdown slide, see
-  `docs/critique_rca_plan_2026-10-28.md`) is **not** solved by this plan;
+  `docs/history/critique_rca_plan_2026-10-28.md`) is **not** solved by this plan;
   speed must not be bought by removing the contact steps that detect it.
   W7's frame stamps make that detection more reliable, nothing more.
 

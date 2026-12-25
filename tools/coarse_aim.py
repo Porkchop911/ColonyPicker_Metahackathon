@@ -41,7 +41,7 @@ APPROACH = -1  # the final approach those terms assume, per joint: from 20 pulse
 
 def arm_pulses(q: dict, terms: dict, sign: dict | None = None) -> dict:
     """Pulses the nominal model should see for commanded `q`: shoulder/elbow zero offsets plus a direction offset
-    b_j * approach_j per joint (`sign` per joint, default APPROACH). docs/plan_2026-10-30_arm_calibration.md."""
+    b_j * approach_j per joint (`sign` per joint, default APPROACH). docs/history/plan_2026-10-30_arm_calibration.md."""
     sign = sign or {}
     out = {k: v + terms["b"][str(k)] * sign.get(k, APPROACH) for k, v in q.items() if str(k) in terms["b"]}
     out[2] += terms["d2"]

@@ -2,7 +2,7 @@
 """Needle tip into the wells of the 96-well plate: measured placing over each rim, a short entry, the overhead's word
 on which well holds the needle, photos, evidence/tip/well_reach.json.
 
-Why not arm_calibrate `well` (2026-10-31, 0 of 96, docs/implementation_plate_well_reach_2026-10-31_FAILURE.md): it
+Why not arm_calibrate `well` (2026-10-31, 0 of 96, docs/history/implementation_plate_well_reach_2026-10-31.md): it
 jumped to the plate in one move from a model fitted near START (5-10 mm off out there), wiggled 20 pulses on every
 joint at full reach, and never had a tip measurement checked over the plate. Here:
 

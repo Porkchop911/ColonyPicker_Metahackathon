@@ -91,7 +91,7 @@ start_demo.bat                                             # opens http://127.0.
 | `tools/plate_rig.py`, `tools/a1lib.py`, `tools/well_reach.py`, `tools/rig_io.py` | Camera and plate geometry, arm model, safe moves, robot and camera access |
 | `tools/demo_server.py`, `tools/demo_page.html` | The demo page for the rig |
 | `robot/` | The bridge that runs on the robot, and the arm model |
-| `docs/` | Write-ups and guides. Dated files are the project's history |
+| `docs/` | [Guides and write-ups](docs/README.md). `docs/history/` holds the working notes from the hackathon |
 | `evidence/tip/` | Calibration and state files of this rig |
 
 ## What existed before the event

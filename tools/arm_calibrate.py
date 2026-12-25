@@ -669,7 +669,7 @@ def collect() -> None:
         print(f"{len(rows)} poses saved to {out}", flush=True)
 
 
-# Gate 0 (docs/plan_2026-10-30_arm_calibration.md): how well the arm returns to one pose, per joint and approach side
+# Gate 0 (docs/history/plan_2026-10-30_arm_calibration.md): how well the arm returns to one pose, per joint and approach side
 REPEAT_JOINTS = {1: 10, 3: 10, 4: 10, 2: 5}  # arrivals per side; servo 2 fewer (it sticks rising, slow to test)
 REPEAT_AWAY = 20      # pulses: the joint leaves this far to one side, then returns (> the widest gap seen, 5 pulses)
 REPEAT_DWELL = 1.6    # s after the move, as in collect

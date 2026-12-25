@@ -6,7 +6,7 @@ The needle is rigid to the arm camera: its tip sits LAM mm out along the free-ai
 grid pose gives the tip's landing point (its pixel ray meets the paper there, whatever the true depth)
 and the target dot, both in that frame's numbering; the target is predicted from its offset to the
 landing point and locked to a dot within LOCK_MM. State (dot x - land x, dot y - land y, tip
-height) over pan / elbow / wrist (--joints). Procedure (docs/needle_on_dot.md, Steps 2-4): align at SAFE_MM
+height) over pan / elbow / wrist (--joints). Procedure (docs/history/needle_on_dot.md, Steps 2-4): align at SAFE_MM
 to ALIGN_MM, finish every joint from its final direction, descend with elbow + wrist only in the
 combination that holds y, blind below HOVER_MM, stop on push-back or at FLOOR_MM, lift.
 

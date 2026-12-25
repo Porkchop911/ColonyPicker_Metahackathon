@@ -4,7 +4,7 @@ How the pieces fit: a Windows PC doing vision and control logic, a ROS 2 robot d
 set of JSON caches in `evidence/` carrying calibration state between runs.
 
 Read this before running anything that moves the arm. Operational details (current servo state,
-what is broken today) are in [STATUS.md](STATUS.md); every script is listed in [TOOLS.md](TOOLS.md);
+what is broken today) are in [STATUS.md](history/status_2026-10-31.md); every script is listed in [TOOLS.md](TOOLS.md);
 hardware and setup in [RIG.md](RIG.md).
 
 ---

@@ -1,7 +1,7 @@
 # Write-up: camera-guided needle into the 96-well plate, 2026-10-31 / 11-01
 
-Branch `well-reach-v2`. Tool `tools/well_servo.py`. Goal: `docs/goal_plate_well_reach_2026-10-31.md`
-(needle tip into the wells, ~20 wells, photo proof). Previous attempt: `docs/implementation_plate_well_reach_2026-10-31_FAILURE.md`.
+Branch `well-reach-v2`. Tool `tools/well_servo.py`. Goal: `docs/history/goal_plate_well_reach_2026-10-31.md`
+(needle tip into the wells, ~20 wells, photo proof). Previous attempt: `docs/history/implementation_plate_well_reach_2026-10-31.md`.
 
 ## Result
 

@@ -1,13 +1,13 @@
 # Plan, 2026-10-30: servo state -> tip position (calibrated model; a learnt residual only if earned)
 
 Written against branch `tipcam-external` @ 433822d (where `tools/arm_calibrate.py`, the side camera and
-`docs/plan_speed_accuracy_2026-10-30_AGREED.md` live; `main` does not have them yet). Takes in
-`docs/accuracy_analysis_2026-10-30.md` (meta agent). Report for the user:
+`docs/history/plan_speed_accuracy_2026-10-30_AGREED.md` live; `main` does not have them yet). Takes in
+`docs/history/accuracy_analysis_2026-10-30.md` (meta agent). Report for the user:
 (private session)
 
 **Question:** train a small MLP from servo states to tip positions? **Answer:** not as a plain
 pulses -> tip net. The arm's errors depend on how a pose was reached (pan backlash, shoulder sag and
-stick, elbow lag; `docs/rca_touch_dot.md` §3), so a net of the pulses alone learns the mean and keeps the
+stick, elbow lag; `docs/history/rca_touch_dot.md` §3), so a net of the pulses alone learns the mean and keeps the
 scatter. ~200 poses fit the 19 physical parameters of step 3 (A-D); they do not fit a net. A learnt residual on top of the
 calibrated model comes in only if the data asks for it (step 4).
 

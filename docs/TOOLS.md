@@ -242,7 +242,7 @@ any check fails. `<py> tools/preflight.py [--sam] [--start] [--no-robot]`.
   `evidence/descend/ugreen_dots.json` and side height `80 <= |z| <= 250`.
 - "The dashboard holds both UGREENs: stop it first." Temp frame `evidence/descend/_preflight.png`.
 - ⚠ Its start pose uses roll 502; the 2026-10-31 handover forbids any roll command until the gripper
-  cable is unwound. See [STATUS.md](STATUS.md).
+  cable is unwound. See [STATUS.md](history/status_2026-10-31.md).
 
 ### `tools/arm_to_start.py` / `tools/arm_park.py` — CURRENT, tiny, dangerous if imported
 - `<py> tools/arm_to_start.py OUT_DIR` → `{1:497, 2:420, 3:190, 4:269, 5:502}`, writes

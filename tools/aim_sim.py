@@ -2,7 +2,7 @@
 """Offline check of aim_touch.touch(), no robot: servos with deadband and backlash, a true Jacobian off
 from J0 by up to --jerr, ink dots 14 x 20 mm apart around the target, the target hidden below 2 mm.
 Prints contact rate and landing miss; asserts the ideal plant (no deadband, no backlash, exact J0) lands.
-Re-run with the Step 1 numbers (docs/needle_on_dot.md) before changing DEADBAND/BACKLASH on the arm.
+Re-run with the Step 1 numbers (docs/history/needle_on_dot.md) before changing DEADBAND/BACKLASH on the arm.
 
     python tools/aim_sim.py [--db 2] [--bl 5] [--jerr 0.1] [--runs 30]
 """

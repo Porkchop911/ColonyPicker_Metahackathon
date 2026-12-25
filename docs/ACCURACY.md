@@ -198,7 +198,7 @@ Cross-session refits tell the same story: fitting each run in its own frame and 
 different run's data gives residuals of 25-31 mm median. Fitting run 211239 independently gives d2 = **−32.1**,
 d3 = **+22.4** where the shipped file says **+19.4** and **−39.7** — 51 and 62 pulses apart. `fit_tip` refuses
 outright (`tools/arm_calibrate.py:1007` docstring: "tip_cam_mm is fit from this run's grasp and the sheet frame is
-fit from its crossings — a model is only usable in the session it was fitted in"). `docs/STATUS.md` records the
+fit from its crossings — a model is only usable in the session it was fitted in"). `docs/history/status_2026-10-31.md` records the
 rule: calibrate, use, and refit on the same day, at the same roll.
 
 **The headline numbers in the file describe a fit that has been overwritten.** `median_mm 1.391` / `p90_mm 3.663`
@@ -377,10 +377,10 @@ Worth knowing before quoting any number from `docs/history/`:
 | Claim | Where | Problem |
 |---|---|---|
 | "one pan pulse is ~0.8 mm" | `tools/arm_calibrate.py` dot path | vs 1.114 / 2.2 / 2.95 mm elsewhere |
-| "1.8 mm median / 4.0 mm p90" | `fit_arm` docstring, `docs/STATUS.md` | held-out on one run, in-sample figures quoted as accuracy elsewhere |
+| "1.8 mm median / 4.0 mm p90" | `fit_arm` docstring, `docs/history/status_2026-10-31.md` | held-out on one run, in-sample figures quoted as accuracy elsewhere |
 | "gate 0 verdict GO" | `docs/history/plan_2026-10-30_arm_calibration.md` | the GO rests on pan's *best* side (0.28 mm) while its worst side is 2.61 mm; the same test earlier that day said stop |
 | "coarse_aim.py and model_jab.py take --calib" | `docs/history/plan_2026-10-30_arm_calibration.md:137` | true only on the separate `claude/mlp-servo-tip-mapping` branch; `model_jab.py` has no such flag at HEAD |
-| "1635 `*_arm.png`, 107 runs / 14 contacts" | `docs/handover.md`, `docs/history/rca_touch_dot.md` | unauditable (session scratchpad) and inflated by the 1.6 GB `.claude/worktrees/` copies |
+| "1635 `*_arm.png`, 107 runs / 14 contacts" | `docs/history/handover.md`, `docs/history/rca_touch_dot.md` | unauditable (session scratchpad) and inflated by the 1.6 GB `.claude/worktrees/` copies |
 | "5 mm short and dragged" | `docs/history/rca_touch_dot.md` | the strongest model-free datum in the repo, and the only one that was never quantified |
 | 1 mm vs 2 mm vs "1 mm, 2 in a row" | `docs/history/needle_on_dot.md`, `plan_2026-10-28.md`, `plan_speed_accuracy_2026-10-30_AGREED.md` | three different acceptance definitions are still in the tree |
 

@@ -1,6 +1,6 @@
 # Root cause analysis: why the needle does not reliably touch a chosen dot (2026-10-27)
 
-Revised 2026-10-28 after `docs/critique_2026-10-28.md` and `docs/critique_rca_plan_2026-10-28.md`.
+Revised 2026-10-28 after `docs/history/critique_2026-10-28.md` and `docs/history/critique_rca_plan_2026-10-28.md`.
 The ranking below is judgement, not an ablation: root cause 1 explains why the few contacts were false
 successes; most runs died earlier (root causes 4 and 5); early touchdown itself is root cause 2,
 which root cause 1 hid. No claim below ~2 mm is outside measurement noise (`MATCH_MM` 3 mm, arm-grid

@@ -1,7 +1,7 @@
 # New layout: state and how it was reached, 2026-11-04
 
 Read `CLAUDE.md` first (safety rules). This is the newest state. It supersedes the numbers in
-`docs/demo_runbook_2026-11-03.md` and `docs/demo_operator_cookbook_2026-11-03.md`; their procedures still apply.
+`docs/demo_runbook_2026-11-03.md` and `docs/history/demo_operator_cookbook_2026-11-03.md`; their procedures still apply.
 Work is in worktree `.claude/worktrees/camera-layout-2026-11-03`, branch `camera-layout-2026-11-03`, uncommitted.
 
 ## Repeatable wells

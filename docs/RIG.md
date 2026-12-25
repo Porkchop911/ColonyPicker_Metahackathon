@@ -2,7 +2,7 @@
 
 The physical setup, its addresses, its quirks, and the rules that keep measurements valid.
 Everything here was true on 2026-10-31 on the `tipcam-external` branch; the open hardware problems are
-in [STATUS.md](STATUS.md).
+in [STATUS.md](history/status_2026-10-31.md).
 
 ---
 

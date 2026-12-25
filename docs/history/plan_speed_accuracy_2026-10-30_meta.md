@@ -141,7 +141,7 @@ until the user says so.
 ## Review (Claude Opus, 2026-10-30 ~11:00)
 
 Checked against `evidence/descend/20261030T103024/log.json` and `tools/model_jab.py` as of 10:45.
-Companion plan: `docs/plan_speed_accuracy_2026-10-30_OPUS.md`.
+Companion plan: `docs/history/plan_speed_accuracy_2026-10-30_OPUS.md`.
 
 **Right:** time breakdown, 3.6 mm split, regress root cause (`replay_run.py:54` copies the latest
 `ugreen_dots.json`), 5th dot first, phased gates.

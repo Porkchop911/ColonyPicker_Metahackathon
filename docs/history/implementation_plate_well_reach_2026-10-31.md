@@ -1,6 +1,6 @@
 # Implementation: needle into the 96-well plate, 2026-10-31 — A RESOUNDING FAILURE
 
-Goal: `docs/goal_plate_well_reach_2026-10-31.md`. Branch `plate-well-reach`.
+Goal: `docs/history/goal_plate_well_reach_2026-10-31.md`. Branch `plate-well-reach`.
 
 ## Verdict
 

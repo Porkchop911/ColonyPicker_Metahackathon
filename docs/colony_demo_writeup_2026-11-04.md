@@ -2,7 +2,7 @@
 
 The colony demo works end to end from the demo page on the new layout: SAM 3.1 finds colonies, the needle picks one, then goes
 to its sample well, A12 (disinfect) and A10 (rinse), and the page records itself. Rig details and history are in
-`docs/new_layout_2026-11-04.md`. This file is the summary and the way to run it. Which video is which: `docs/recordings_guide_2026-11-04.md`.
+`docs/new_layout_2026-11-04.md`. This file is the summary and the way to run it. Which video is which: `docs/history/recordings_guide_2026-11-04.md`.
 
 ## Result
 

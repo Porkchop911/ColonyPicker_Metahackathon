@@ -1,4 +1,4 @@
-# Critical evaluation: `docs/rca_touch_dot.md` + `docs/plan_2026-10-28.md`
+# Critical evaluation: `docs/history/rca_touch_dot.md` + `docs/history/plan_2026-10-28.md`
 
 **Verdict:** The RCA is a good *diagnosis narrative* but a weak *evidence document* — its central insight is right and code-corroborated, its statistics are unauditable and internally inconsistent. The plan correctly inherits the RCA's direction (watch the descent, measure first contact, offline first) but is **not executable as written**: its core loop (0.5 mm / 0.2 mm corrected steps judged to ≤1 mm) exceeds the measured resolution of every actuator and sensor it proposes to use, on the RCA's own numbers. Several RCA fixes are silently dropped, and the schedule underestimates the two hardest steps by roughly an order of magnitude.
 
@@ -23,7 +23,7 @@ Verified against code:
 
 ### 1. The specified descent cannot physically make 0.5 mm / 0.2 mm steps (Step 5 vs RC2)
 
-The plan's own source numbers: elbow ≈1.5 mm/pulse (`tools/model_jab.py:250`), pan ≈2.2–4 mm/pulse with `SIDE_TOL_MM = 1.2` = *half a pan pulse* (`tools/model_jab.py:52`), deadband 3–5 pulses, backlash ~5 pulses, a pan reversal "jumps ~20 mm" (`tools/model_jab.py:362`), strafe non-repeatable (0 / −3.3 / +18 mm for the same pulse). `docs/needle_on_dot.md` already concluded from the simulator that **≤1 mm is out of reach with pan as the sideways axis**. Step 5 says "correct sideways and along before the next step" — with what? Pan can't, strafe can't repeatably, and reversals trigger the backlash the RCA documents. The one fine axis that exists in the record — wrist roll, ~0.1 mm/pulse sideways (`docs/plan.md`) — is mentioned only in passing ("wrist roll on the angled needle") with no Jacobian, no calibration step, no numbers. Meanwhile Step 5 explicitly *replaces* the wrist turn — currently the only semi-closed-loop final motion in the code — with this unachievable stepped descent. **As specified, the plan's gate is unreachable; this is the single biggest flaw.**
+The plan's own source numbers: elbow ≈1.5 mm/pulse (`tools/model_jab.py:250`), pan ≈2.2–4 mm/pulse with `SIDE_TOL_MM = 1.2` = *half a pan pulse* (`tools/model_jab.py:52`), deadband 3–5 pulses, backlash ~5 pulses, a pan reversal "jumps ~20 mm" (`tools/model_jab.py:362`), strafe non-repeatable (0 / −3.3 / +18 mm for the same pulse). `docs/history/needle_on_dot.md` already concluded from the simulator that **≤1 mm is out of reach with pan as the sideways axis**. Step 5 says "correct sideways and along before the next step" — with what? Pan can't, strafe can't repeatably, and reversals trigger the backlash the RCA documents. The one fine axis that exists in the record — wrist roll, ~0.1 mm/pulse sideways (`docs/history/plan.md`) — is mentioned only in passing ("wrist roll on the angled needle") with no Jacobian, no calibration step, no numbers. Meanwhile Step 5 explicitly *replaces* the wrist turn — currently the only semi-closed-loop final motion in the code — with this unachievable stepped descent. **As specified, the plan's gate is unreachable; this is the single biggest flaw.**
 
 ### 2. Rule 4 (SAM for every detection) contradicts the real-time loop (Rules 1, Steps 3–5)
 
@@ -57,7 +57,7 @@ Gate: first contact ≤1 mm. Judged by cameras whose cross-check criterion in St
 ## What to change first
 
 1. **Reinstate an independent contact sensor** (conductive foil) as Step 3's primary; demote camera/ToF to corroboration. This also fixes the circular ground truth.
-2. **Before Step 5, run a fine-axis spike:** quantify wrist-roll (and any elbow/wrist combination) in mm/pulse at the actual descent pose, with deadband/backlash, the way `docs/needle_on_dot.md` Step 1 prescribed. If no axis resolves ≤0.3 mm, the 1 mm gate needs re-negotiating *before* the day is spent.
+2. **Before Step 5, run a fine-axis spike:** quantify wrist-roll (and any elbow/wrist combination) in mm/pulse at the actual descent pose, with deadband/backlash, the way `docs/history/needle_on_dot.md` Step 1 prescribed. If no axis resolves ≤0.3 mm, the 1 mm gate needs re-negotiating *before* the day is spent.
 3. **Measure SAM latency once** and design the loop as: fast classical tracker during motion, SAM as periodic re-anchor — i.e., soften Rule 4 to "SAM anchors, tracking interpolates," which is what the working code already does.
 4. **Write an error budget** for the first-contact measurement; require judge uncertainty ≤ ~0.3 mm before gating on 1 mm.
 5. **Swap Steps 0/1 for servo 2**, add numeric thresholds and a repeat test; re-kill the supervisor after any stack restart.

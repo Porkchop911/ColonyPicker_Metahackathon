@@ -1,6 +1,6 @@
 # Handover: colony picker, 2026-10-30 (afternoon)
 
-**Current plan: `docs/plan_speed_accuracy_2026-10-30_AGREED.md`** (its results log has every step and run of today).
+**Current plan: `docs/history/plan_speed_accuracy_2026-10-30_AGREED.md`** (its results log has every step and run of today).
 The jab below was removed from `model_jab.py` on 2026-10-28; the final contact is the watched wrist arc.
 
 ## Session 2026-10-30 afternoon (Opus): start here
@@ -68,7 +68,7 @@ Touch 1 on the upper dot (overhead px 1177.9, 569.5), run `evidence/descend/2026
 (practice arc 0.7, overhead tip end 2.0, arm camera 1.9 mm). Remaining dots: centre (1173, 613), right (1261, 621);
 the left dot (1080, 605) carries the user's hand-guided touch blot.
 
-### Next, in order — AGREED plan: `docs/plan_speed_accuracy_2026-10-30_AGREED.md`
+### Next, in order — AGREED plan: `docs/history/plan_speed_accuracy_2026-10-30_AGREED.md`
 
 Merged from the two agent plans of 2026-10-30 (`_meta`, `_OPUS`; review `plan_review_2026-10-30_meta.md`).
 Targets: touch **≤ 120 s** start → lift; ink mark **≤ 1.5 mm**, then the gate (**1 mm, 2 in a row, 4 of 5**);
@@ -133,7 +133,7 @@ Baseline segments for step timing: startup 47 s (`pose0` snap 15.5 s; failed sid
 
 ## Session 2026-10-29 (live): new cameras, side contact, 135 s touch
 
-Details and every run: `docs/plan_speedup_2026-10-29.md` §9.
+Details and every run: `docs/history/plan_speedup_2026-10-29.md` §9.
 
 | Item | State |
 |---|---|

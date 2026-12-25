@@ -2,7 +2,7 @@
 
 Branch `claude/mlp-servo-tip-mapping-61ee3b` (worktree `.claude/worktrees/mlp-servo-tip-mapping-61ee3b`), pushed at
 `d4b27e4`, open as PR https://github.com/Porkchop911/ColonyPicker_Metahackathon/pull/1 (54 commits into `main`, no CI).
-Plan and results: `docs/plan_2026-10-30_arm_calibration.md`.
+Plan and results: `docs/history/plan_2026-10-30_arm_calibration.md`.
 Run everything with `.venv/Scripts/python.exe`.
 
 ## Robot state right now (fix first)

@@ -3,7 +3,7 @@
 **Product:** Hiwonder ROSOrin Pro (mecanum base, 5-DoF arm, servos 1–5 + gripper 10, RRC board)
 **Use:** precision needle positioning (target: first contact within 1–2 mm at the tip)
 **Status:** draft — fill in the bracketed fields from the robot before sending.
-**Evidence base:** `docs/rca_touch_dot.md`, `docs/handover.md`, `docs/plan_2026-10-28.md` in this repo.
+**Evidence base:** `docs/history/rca_touch_dot.md`, `docs/history/handover.md`, `docs/history/plan_2026-10-28.md` in this repo.
 
 ---
 
@@ -57,7 +57,7 @@ Questions:
 
 ## 2. Deadband, backlash, and stick-slip on all arm joints
 
-Measured (tip motion by external camera, `docs/needle_on_dot.md`, `docs/rca_touch_dot.md`):
+Measured (tip motion by external camera, `docs/history/needle_on_dot.md`, `docs/history/rca_touch_dot.md`):
 
 | Joint | Deadband | Backlash on reversal | Other |
 |---|---|---|---|
@@ -134,7 +134,7 @@ Questions:
 - Battery: failures above occurred at 12.2 V / 26–30 °C, not only at low charge (two earlier
   battery shutdowns did separately cost servo 2 its ability to rise until a power cycle —
   see question 3).
-- Our camera/vision errors are tracked separately (`docs/rca_touch_dot.md` §5) and are not
+- Our camera/vision errors are tracked separately (`docs/history/rca_touch_dot.md` §5) and are not
   part of this request.
 
 ## 7. What would help most, in order

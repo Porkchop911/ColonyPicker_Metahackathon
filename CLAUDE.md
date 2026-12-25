@@ -5,7 +5,7 @@
 Robot needle placing with two fixed cameras. The current work is the **colony-picking demo**: colony from the agar
 -> its own well -> A12 (disinfect) -> A10 (rinse), `tools/colony_cycle.py` (uses `colony_pick.py`, `well_tour.py`,
 `bg_refresh.py`). Runbook: `docs/demo_runbook_2026-11-03.md`. Wells-only history: `docs/writeup_well_servo_2026-11-01.md`.
-Older docs in `docs/` are history; trust the newest dated one.
+Older notes are in `docs/history/`; trust the newest dated one.
 
 ## Safety rules (the arm is real; breaking these has damaged the needle)
 
@@ -17,7 +17,8 @@ Older docs in `docs/` are history; trust the newest dated one.
    live process tree holds `evidence/tip/arm.lock`. Never hand the user a run command while your own run is moving.
 4. **Dry-run first.** Any new or edited motion code runs `--dry` (simulated arm) before the robot.
 5. **Moves go through `well_reach.jgo`** (small interpolated pieces). Never send one big raw move.
-6. Do not run `DOZorin/deploy/sync.ps1`. No e-stop exists; do not add one.
+6. Do not run `DOZorin/deploy/sync.ps1`: it overwrites the robot's software for this demo. There is no software stop, by the
+   owner's choice, and none should be added: keep a hand at the power switch.
 7. If the user's answer about safety is unclear, ask again. Do not proceed.
 
 ## Pythons

@@ -1,18 +1,8 @@
-# Documentation index
+# Working notes from the hackathon
 
-**Start with [README.md](../README.md).** The maintained set is these five files:
-
-| Doc | What it answers | Keep current? |
-|---|---|---|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | How the system is built: two machines, the servo protocol, frames and units, the canonical pipeline, calibration caches, safety model | yes — update when a layer changes |
-| [TOOLS.md](TOOLS.md) | Every script: what it does, exact CLI, what it reads/writes, current vs superseded, hardware-required vs offline | yes — update when a tool is added or retired |
-| [RIG.md](RIG.md) | Hardware, addresses, camera/lamp rules, physical limits, environment setup | yes — update when the bench changes |
-| [STATUS.md](STATUS.md) | Robot state to restore, what works, what fails, next steps, git state | **yes — this is the living handover** |
-| [ACCURACY.md](ACCURACY.md) | Why the tip misses: the ranked error budget, measured vs asserted numbers, contradictions in the dated record, the measurements that would close the unknowns | yes — update as new measurements land |
-
-Everything else is archived in `docs/history/` and is **read-only history**: dated working documents
-from the event. They were left exactly as written. Their claims are sometimes stale or contradicted by
-the code — each entry below says whether it is still load-bearing.
+Dated plans, reviews and handovers from 26 October to 4 November 2026, kept as they were written. Some claims are
+outdated or contradicted by the code; the entries below say which ones still count. For the current state, start with
+the [documentation index](../README.md).
 
 ---
 
@@ -37,8 +27,7 @@ The history is not a pile; it is one argument about why the needle misses the do
    `plan_speed_accuracy_2026-10-30_AGREED.md` — two competing speed+accuracy plans, a review, then the
    merged plan the user approved. Target: **≤1 mm mark error at ≤120 s per touch**, measured on the
    ink mark, not on in-run estimates. Baseline Touch 1 (`evidence/descend/20261030T103024`): **223 s,
-   mark 3.6 mm off** while in-run estimates claimed 0.8 / 0.1 mm. (The `..._OPUS.md` plan it reviews is
-   not in this repo.)
+   mark 3.6 mm off** while in-run estimates claimed 0.8 / 0.1 mm.
 7. `accuracy_analysis_2026-10-30.md` — why tuning constants is not enough; endorses the measured-Jacobian
    style of `tools/tip_descend.py` and one-chosen-dot tracking of `tools/dot_servo.py`, and names the
    model-led weaknesses of `tools/model_jab.py`. This is the document that led to the calibration path.
@@ -46,7 +35,7 @@ The history is not a pile; it is one argument about why the needle misses the do
    offsets + approach terms against externally triangulated tips, "a learnt residual only if earned".
 9. `handover.md` (2026-10-30 morning) and `handover_2026-10-31_arm_dot.md` — session handovers. The
    10-31 one is authoritative for the last known state; its content is carried forward into
-   [STATUS.md](STATUS.md).
+   [STATUS.md](status_2026-10-31.md).
 10. `plan.md` — the running plan/log written *during* the hackathon itself, plus the pitch. Historical.
 11. `hiwonder_support_request.md` — draft letter to Hiwonder about arm/servo behaviour (roll range,
     180° impossible, motor mode). Still useful; bracketed fields were never filled in.
@@ -60,7 +49,7 @@ The history is not a pile; it is one argument about why the needle misses the do
 | `history/needle_on_dot.md` | 2026-10-27 | procedure + lit review | superseded by the calibration path, still the best explanation of the touch problem |
 | `history/critique_2026-10-28.md` | 2026-10-28 | review | valid, read with (1) |
 | `history/critique_rca_plan_2026-10-28.md` | 2026-10-28 | review | valid; its "not executable" verdict was later confirmed by measurement |
-| `history/plan_2026-10-28.md` | 2026-10-28 | plan for first contact on a chosen dot | superseded by the 10-29/10-30 plans — but it is the document that **relaxed the acceptance gate to 2 mm** (1 mm only "if step 2 shows a fine axis … ≤ 0.3 mm per pulse"). `history/handover.md` still opens with the stale line "**Current plan: `docs/plan_2026-10-28.md`**" |
+| `history/plan_2026-10-28.md` | 2026-10-28 | plan for first contact on a chosen dot | superseded by the 10-29/10-30 plans — but it is the document that **relaxed the acceptance gate to 2 mm** (1 mm only "if step 2 shows a fine axis … ≤ 0.3 mm per pulse"). `history/handover.md` still opens with the stale line "**Current plan: `docs/history/plan_2026-10-28.md`**" |
 | `history/plan_speedup_2026-10-29.md` | 2026-10-29 | plan (49 KB, the largest): W1-W8 → §9 measured adjustments → §10 rethink R1-R6 → §11 S1-S7 → §12 markers + measured base | **authoritative record of 10-29** (origin of the 4K-overhead / 1080p-side camera split, `replay_run.py`, `markers.py`); superseded as a forward plan by AGREED; **stale** marker spec at line ~671 |
 | `history/plan_2026-10-30.md` | 2026-10-30 | same-day goals: A underside touch, B needle pick-up, C plate lid | **superseded the same day** (handover: "abandoned today (user: back to the angled needle)"); still useful for the startup chain (`preflight`, park) |
 | `history/plan_speed_accuracy_2026-10-30_meta.md` | 2026-10-30 | plan A + baseline (223 s / 3.6 mm) + an appended review of it | merged → AGREED |
@@ -69,11 +58,11 @@ The history is not a pile; it is one argument about why the needle misses the do
 | `history/accuracy_analysis_2026-10-30.md` | 2026-10-30 | analysis (22 KB): measured-Jacobian MIMO placing, backlash-as-state, final-arc controller, experiments 1-7 | design direction that fed the calibration plan; its own header says "Status: reasoning only, no code changed" — **no evidence any specific recommendation shipped** |
 | `history/plan_2026-10-30_arm_calibration.md` | 2026-10-30 | plan **plus the richest Results section** (gate 0, 84-pose collection, `fit-arm`, `--calib`, 60 mm A/B, 10 mm hover, first `dot`); `:247` documents the `coarse_aim.CALIB` wiring | **one of the two current-truth documents** (with the 10-31 handover); it came from `claude/mlp-servo-tip-mapping-61ee3b` and was merged into `tipcam-external` on 2026-10-31 13:21 |
 | `history/handover.md` | 2026-10-30 | running handover, newest-first (10-30 morning back to 10-26) | superseded by the 10-31 handover; partially stale (plan pointer, milestone table) but the best catalogue of what was abandoned. Milestones: **M1 achieved in part, M2-M5 not started** |
-| `history/handover_2026-10-31_arm_dot.md` | 2026-10-31 | **latest handover** | authoritative → distilled into [STATUS.md](STATUS.md) |
+| `history/handover_2026-10-31_arm_dot.md` | 2026-10-31 | **latest handover** | authoritative → distilled into [STATUS.md](status_2026-10-31.md) |
 | `history/hiwonder_support_request.md` | 2026-10-31 | draft vendor request, 13 questions (roll range, torque behaviour, 180 deg) | **draft, never sent**: serial/order number, firmware/stack version and contact fields are still blank. Its §3 rests on a `tools/roll_flip.py` raw-payload probe of 2026-10-31 whose results were **never saved** — `evidence/rollflip/` on disk holds only `arm_at_start.jpg`. Cites `robot/hwr_driver_node.py:143-147` for the torque quirk |
 
 **Referenced but missing from the repo** — a maintainer will look for these and not find them:
-`plan_speed_accuracy_2026-10-30_OPUS.md` (half of AGREED's provenance), `tools/mark_bias.py`
+`tools/mark_bias.py`
 (AGREED step 2 / D2 "every historical mark as (along, across)"), `evidence/needle_on_dot/` (promised by
 `needle_on_dot.md` Step 6), and the RCA's original logs ("in the session scratchpad, not in the repo").
 
@@ -136,8 +125,8 @@ them. Gitignored runtime artefacts (`stop.flag`, `exposure.json`, `lamps.json`, 
 | `plan_speedup_2026-10-29.md:671`: ArUco 4×4 20 mm, ids 0-3 / 10-13 / 20 | `markers.py`: `SIDE_MM = 30.0`, `SHEET_IDS = (8,19,24,32)`, `HOLDER_IDS = (9,45,46,6)`, `CHASSIS_ID = 5` |
 | `handover.md:138`: "4 recorded runs" for regression | `regress.py`: 5 baseline runs |
 | `plan.md` architecture table: `tools/needle_touch.py`, `tools/servo_shell.py` | those live in the pre-existing robot repo; here they are `rig_io.py` + `robot/servo_bridge.py` |
-| README tool list (12 tools) | 36 scripts in `tools/` + 3 in `robot/`; see [TOOLS.md](TOOLS.md) |
-| `handover.md` opens "**Current plan: `docs/plan_2026-10-28.md`**" | its own §10-30 says the agreed plan is `_AGREED`; the 10-31 handover points at `plan_2026-10-30_arm_calibration.md`. `critique_2026-10-28.md` §4.9 already demanded "Mark which document is current" |
+| README tool list (12 tools) | 36 scripts in `tools/` + 3 in `robot/`; see [TOOLS.md](../TOOLS.md) |
+| `handover.md` opens "**Current plan: `docs/history/plan_2026-10-28.md`**" | its own §10-30 says the agreed plan is `_AGREED`; the 10-31 handover points at `plan_2026-10-30_arm_calibration.md`. `critique_2026-10-28.md` §4.9 already demanded "Mark which document is current" |
 | ACCEPTANCE GATE drifts across the docs | 1 mm (`plan.md` step 1.5) → 2 mm unless a fine axis ≤0.3 mm/pulse (`plan_2026-10-28.md`) → "roll qualifies, gate 1 mm" (`handover.md` 10-28) → ≤1.5 mm then 1 mm (`_AGREED`) — while the newest measured marks are **1.3 / 2.8 / 8.4 mm**. The critiques' objection ("the gate … is smaller than the smallest unit of motion and measurement") is still live |
 | Three different "first touch" numbers are quoted as if they were one | 10-28 dot 1 ink **1.0 mm**; 10-30 Touch 1 **3.6 mm**; 10-30/31 contact **0.81 mm with no ink mark**. Only the last is current-method |
 | Day-of counts in `plan_speedup_2026-10-29.md` ("68 run logs", "82 logged runs", "1635 `*_arm.png`") and in `rca_touch_dot.md` ("107 runs, 14 contacts", "about 50 code changes went straight onto the arm") | unverifiable from the repo (294 tracked evidence files, 67 tracked run dirs); both critiques label them unverifiable and the RCA itself now buckets 70 of 107 as "learning runs, user stops and aborts without a logged cause" |

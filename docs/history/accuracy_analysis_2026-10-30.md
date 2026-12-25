@@ -1,7 +1,7 @@
 # Arm movement accuracy — deep analysis (2026-10-30)
 
 Status: reasoning only, no code changed. Companion to
-`docs/plan_speed_accuracy_2026-10-30_AGREED.md` (the agreed speed+accuracy plan).
+`docs/history/plan_speed_accuracy_2026-10-30_AGREED.md` (the agreed speed+accuracy plan).
 Question addressed: how to improve arm movement **substantially** in terms of accuracy,
 beyond tuning the constants of the current placer.
 
