@@ -133,7 +133,7 @@ def finish(n):
         return
     picks = d.get('picks', [])
     line = (f"Refused: {d['refused']}" if 'refused' in d else
-            f"Muse Spark struck {len(d['rejected'])} marks and chose {len(picks)} colonies, {d['reruns']} SAM re-runs.")
+            f"Muse Spark struck {len(d['rejected'])} marks and chose {len(picks)} colonies, with {d['reruns']} SAM re-run{'' if d['reruns'] == 1 else 's'}.")
     view['demo'] = {'line': line, 'when': '', 'colonies': [{'n': k + 1, 'px': p['px'], 'well': w, 'state': 'todo'} for k, (p, w) in enumerate(zip(picks, WELLS))]}
 
 

@@ -1,0 +1,25 @@
+name: offline checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install opencv-python-headless numpy
+      - name: Critic loop
+        run: python tools/test_colony_agent.py
+      - name: Recorded runs on all 14 plates
+        run: for n in $(seq 1 14); do python tools/offline_demo.py $n --replay > /dev/null || exit 1; done
+      - name: Dry run of a well tour
+        run: python tools/well_tour.py A12 C10 A10 --blind --dry

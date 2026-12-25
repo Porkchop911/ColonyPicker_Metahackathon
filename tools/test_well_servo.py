@@ -31,6 +31,8 @@ def tip(expect, frames=("band_ref_over", "band_ref_bg")):
 
 
 def main():
+    if not (E / "band_ref_over_top.jpg").exists():
+        return print("skipped: this check needs saved frames from the rig, which are not in the repository")
     for off in ([0, 0, 0], [5, -5, 10], [-5, 3, -10]):  # expectations around the tip: the lower band, within 1 mm
         t = tip(EYE_TIP + off)
         assert t is not None and np.linalg.norm(t - EYE_TIP) < 1.0, (off, t)

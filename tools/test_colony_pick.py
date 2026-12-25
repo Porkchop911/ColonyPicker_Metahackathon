@@ -1,7 +1,13 @@
 """Offline replay of colony_pick.mirror_tip on frames from the 2026-11-02 colony 1 run (lamp 12 on, 8 mm over the agar
 except 01 at 20 mm). Expected values checked by eye on the frames. Run: python tools/test_colony_pick.py"""
+import os
+import sys
+
 import cv2
 import numpy as np
+
+if not os.path.exists('evidence/tip/mirror_bg_top.jpg'):
+    sys.exit(print('skipped: this check needs saved frames from the rig, which are not in the repository'))
 
 src = open('tools/colony_pick.py').read()
 ns = {'np': np, 'cv2': cv2}

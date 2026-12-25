@@ -1,4 +1,4 @@
-# VENDORED from the robot's own stack (repo highwonder_rework, ros2_ws/src/hwr_driver/hwr_driver/driver_node.py,
+# VENDORED from the robot's own stack (repo DOZorin, ros2_ws/src/hwr_driver/hwr_driver/driver_node.py,
 # as deployed on the robot at ~/hwr). Local change 2026-10-30: the `servo_torque` topic (teach by hand, tools/teach.py).
 # Deploy: scp to ~/hwr/ros2_ws/src/hwr_driver/hwr_driver/driver_node.py (symlink install), sudo systemctl restart hwr.
 """hwr_driver — the one process that owns the RRC board.
