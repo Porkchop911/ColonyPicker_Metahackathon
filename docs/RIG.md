@@ -138,4 +138,8 @@ deliberately absent from the file — install them from the CUDA index first.
 
 House rules the project follows: always return to START before a new goal, always lift the elbow
 (`LIFT = {2: 40}`) after a touch, never re-base a command on read-back, and never chain moves without
-a settle. The 2026-10-31 handover records a standing operator rule of stop with the power switch — stop cooperatively via `evidence/descend/stop.flag` or an action that is between moves.
+a settle.
+
+There is no latching emergency stop in software. A run is stopped by **ABORT** on the demo page (kills the
+running step, lifts the needle, parks), by `evidence/descend/stop.flag` between moves, or by the switch on
+the arm's power supply, which is the hard stop and stays within reach while the arm moves.

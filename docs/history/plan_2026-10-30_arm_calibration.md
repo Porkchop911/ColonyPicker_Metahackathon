@@ -3,7 +3,7 @@
 Written against branch `tipcam-external` @ 433822d (where `tools/arm_calibrate.py`, the side camera and
 `docs/history/plan_speed_accuracy_2026-10-30_AGREED.md` live; `main` does not have them yet). Takes in
 `docs/history/accuracy_analysis_2026-10-30.md` (meta agent). Report for the user:
-(private session)
+(report in a private session, not public)
 
 **Question:** train a small MLP from servo states to tip positions? **Answer:** not as a plain
 pulses -> tip net. The arm's errors depend on how a pose was reached (pan backlash, shoulder sag and

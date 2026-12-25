@@ -2,7 +2,7 @@
 
 [![offline checks](https://github.com/Porkchop911/ColonyPicker_Metahackathon/actions/workflows/checks.yml/badge.svg)](https://github.com/Porkchop911/ColonyPicker_Metahackathon/actions/workflows/checks.yml)
 
-A robot arm with a steel needle that picks bacterial colonies from an agar plate on its own. Meta's SAM 3.1 finds the colonies on a live camera image, Muse Spark can check them, and the arm carries each chosen colony to its own well, guided by two cameras.
+A robot arm with a steel needle that picks microbial colonies off an agar plate on its own. Meta's SAM 3.1 finds the colonies on a live camera image, Muse Spark can check them, and the arm carries each chosen colony to its own well, guided by two cameras.
 
 **[Watch it pick](https://youtu.be/eRZHzc6B9gQ)** · **[Try the offline demo](docs/offline_demo_guide.md)** (no robot, GPU or key needed)
 
@@ -11,6 +11,8 @@ A robot arm with a steel needle that picks bacterial colonies from an agar plate
 *Offline demo on a saved plate. SAM 3.1 marked 20 spots. Muse Spark struck reflections, bubbles and merged colonies, and picked three clean ones.*
 
 Picking colonies is repetitive hand work in the lab. This project does it with a hobby robot, two webcams and Meta's models. It was built from 26 October to 4 November 2026 for the Meta Global AI Hackathon.
+
+The plates are home-poured flour agar grown from a sourdough starter, so the colonies are whatever grows on it. The rig aims at the larger ones, 2 to 4 mm. Nothing is identified, and the species does not matter here: what is being tested is whether a machine can see a colony and put a needle on it.
 
 ## How it works
 
@@ -35,9 +37,12 @@ Picking colonies is repetitive hand work in the lab. This project does it with a
 | Measure | Result |
 |---|---|
 | Full run | 3 colonies into 3 wells, with disinfecting and rinsing, in about 10 minutes |
-| Wells | All 5 wells in use were entered in 3 of 3 shuffled passes, checked by photo |
+| Picks | 8 of 9 colonies transferred one at a time on 2 November, then 3 of 3 in the filmed run |
+| Wells | All 5 wells in use were entered in 3 of 3 shuffled passes, checked against the camera frames |
 | Critic | Of 14 plate views from the rig it picked on the 5 clean ones and refused the other 9. Simply taking the 3 largest marks would have gone into 7 of those 9 |
-| Accuracy | The last drop scatters by 1 to 2 mm. Colonies of 3 to 4 mm are hit reliably, 2 mm colonies only sometimes |
+| Accuracy | The last drop scatters by 1 to 2 mm. Colonies of 3 to 4 mm are hit, 2 mm colonies only sometimes |
+
+**What is not shown: that anything was transferred.** A pick counts here when the photos show the needle went into the colony and into its well. This repository has no record of growth in a destination well, which is the test the project set itself at the start. Everything above is about aiming, not about microbiology.
 
 The filmed run uses the operator's selection. The critic has run on saved plates, not yet on the arm. Well positions are calibrated to one setup and must be redone if the plate, robot or cameras move. More in the [write-up](docs/colony_demo_writeup_2026-11-04.md).
 

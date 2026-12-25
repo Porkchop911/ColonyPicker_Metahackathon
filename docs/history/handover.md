@@ -6,7 +6,7 @@ The jab below was removed from `model_jab.py` on 2026-10-28; the final contact i
 ## Session 2026-10-30: start here
 
 **Branch `tipcam-external`, nothing committed today.** Arm at the start pose, angled needle in the gripper (655),
-tip inked. Report on the last touch (pictures): (private session)
+tip inked.
 
 ### Result
 Touch 1 on the upper dot (overhead px 1177.9, 569.5), run `evidence/descend/20261030T103024`: **ink mark 3.6 mm off**

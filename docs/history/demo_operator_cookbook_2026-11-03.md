@@ -18,7 +18,7 @@ Repo root = cwd; all paths relative to it. Sources: `CLAUDE.md`, `docs/demo_runb
    live process tree holds `evidence/tip/arm.lock`. Never hand the user a run command while your own run is moving.
 4. **Dry-run first.** Any new or edited motion code runs `--dry` (simulated arm) before the robot.
 5. **Moves go through `well_reach.jgo`** (small interpolated pieces). Never send one big raw move.
-6. Do not run `DOZorin/deploy/sync.ps1`. No e-stop exists; do not add one.
+6. Do not run `DOZorin/deploy/sync.ps1`. There is no latching emergency stop: use ABORT on the page, or the switch on the arm's power supply.
 7. If the user's answer about safety is unclear, ask again. Do not proceed.
 
 Cookbook additions: the page's **Park** is not the forbidden PARK (it is `bg_refresh.py --no-plate`, a raised vertical
@@ -185,18 +185,18 @@ Do not treat `picked` or `wells entered` as success. Note `colony_picked.json` i
 
 | Cause | Fix (commit) |
 |---|---|
-| Arm model off after a reboot: reach ~18 mm, pan shift vs the wells | start pose = wells' shift (`715a063`); `descent drift` measured and expected (`06d515f`); heights from the side camera first (`46e0677`) |
-| Slanted "down": tip moved ~10 px per mm | drift measured per descent, compensated at the hover, then straight down (`f14371d`); readings implying > 4 px/mm ignored, correction capped at 4 mm (`203a6a3`) |
-| Tracer stopped on the colony / rim | only the target colony blocks readings (`797abcc`, `13bad9f`); colonies nearest the dish centre first (`0f04461`) |
-| Alternating / jumping tip readings (+-20 px) | static-junk guard (`715a063`, `6b16512`), median-nearest of three readings (`6662d37`) |
-| Pan backlash | approach must stay **10 pulses**: with 3 corrections vanished in the gear play (`3b4e027`; `4aed7a7` caused it) |
-| Alignment overshoot | gain 0.3, not 0.6 (`b8b04a9`) |
-| Stopped short / forced blind picks missed | pierce 2 mm into the agar (`b8c3463`); extra aligned stage at 2 mm (`b795b3a`); pierce only after clean alignment <= 4 px, 3 attempts (`1ca5143`) |
-| Camera open latency 20-30 s, frozen feeds | page holds both cameras, shared memory (`84e7c08`) |
-| Lamp switching re-locked exposures; background taken while the lamp faded | lamp 12 stays on, 2 s settle (`0d77d41`, `lamp12()` in `colony_cycle.py`) |
-| 4 mm well check refused good entries | gate 9 px (`36e9753`); E12 before F11 (`d84d1d7`) |
-| Dark side background, stale background | retaken (`eb9f4f3`); dish shift corrected before the first colony too (`8ac4aa2`) |
-| Rinse well hit the rim | rinse C12 instead of A11 (`abfddf1`) |
+| Arm model off after a reboot: reach ~18 mm, pan shift vs the wells | start pose = wells' shift; `descent drift` measured and expected; heights from the side camera first |
+| Slanted "down": tip moved ~10 px per mm | drift measured per descent, compensated at the hover, then straight down; readings implying > 4 px/mm ignored, correction capped at 4 mm |
+| Tracer stopped on the colony / rim | only the target colony blocks readings (an earlier commit, an earlier commit); colonies nearest the dish centre first |
+| Alternating / jumping tip readings (+-20 px) | static-junk guard (an earlier commit, an earlier commit), median-nearest of three readings |
+| Pan backlash | approach must stay **10 pulses**: with 3 corrections vanished in the gear play (an earlier commit; caused it) |
+| Alignment overshoot | gain 0.3, not 0.6 |
+| Stopped short / forced blind picks missed | pierce 2 mm into the agar; extra aligned stage at 2 mm; pierce only after clean alignment <= 4 px, 3 attempts |
+| Camera open latency 20-30 s, frozen feeds | page holds both cameras, shared memory |
+| Lamp switching re-locked exposures; background taken while the lamp faded | lamp 12 stays on, 2 s settle (an earlier commit, `lamp12()` in `colony_cycle.py`) |
+| 4 mm well check refused good entries | gate 9 px; E12 before F11 |
+| Dark side background, stale background | retaken; dish shift corrected before the first colony too |
+| Rinse well hit the rim | rinse C12 instead of A11 |
 
 ## 8. End-of-run checklist
 

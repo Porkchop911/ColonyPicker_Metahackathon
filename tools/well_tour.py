@@ -136,18 +136,18 @@ def side_height(frame, bg, w, h_exp):
     return float(r[2] - (o + s_ * d)[2])
 
 
-_cp = open('tools/colony_pick.py').read()  # the colony picker's needle trace + ridge tip (agar, and the white plate:
-_ns = {'np': np, 'cv2': cv2}                 # 3 of 4 well frames within 3 px of the eye, find_tip 10-40 px, 2026-11-03)
-exec(_cp[_cp.index('GAP_ROWS ='):_cp.index('BAND_MM')], _ns)  # same slice tools/test_colony_pick.py replays
+# The colony picker's needle trace and ridge tip, which also read the white plate (3 of 4 well frames
+# within 3 px of the eye, find_tip 10-40 px, 2026-11-03). tools/test_colony_pick.py replays the same code.
+import needle_trace as _ns  # noqa: E402
 
 
 def ridge_tip(frame, bg, target):
     """Overhead tip near target: the colony picker's ridge tip on the traced needle, else the trace end."""
-    g = (target[0], target[1] - 60 * _ns['ALONG'])  # window top below the robot: its arm in the top rows hid the needle (F12-H12)
-    tr = _ns['follow_tip'](frame, bg, g, path=True, up=max(int(g[1]) - TRACE_TOP, 40) / _ns['ALONG'])
+    g = (target[0], target[1] - 60 * _ns.ALONG)  # window top below the robot: its arm in the top rows hid the needle (F12-H12)
+    tr = _ns.follow_tip(frame, bg, g, path=True, up=max(int(g[1]) - TRACE_TOP, 40) / _ns.ALONG)
     if not tr:
         return None
-    m = _ns['mirror_tip'](frame, bg, tr)
+    m = _ns.mirror_tip(frame, bg, tr)
     return tuple(m[0]) if m else tuple(tr[-1])
 
 

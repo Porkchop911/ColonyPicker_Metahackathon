@@ -17,9 +17,12 @@ Older notes are in `docs/history/`; trust the newest dated one.
    live process tree holds `evidence/tip/arm.lock`. Never hand the user a run command while your own run is moving.
 4. **Dry-run first.** Any new or edited motion code runs `--dry` (simulated arm) before the robot.
 5. **Moves go through `well_reach.jgo`** (small interpolated pieces). Never send one big raw move.
-6. Do not run `DOZorin/deploy/sync.ps1`: it overwrites the robot's software for this demo. There is no software stop, by the
-   owner's choice, and none should be added: keep a hand at the power switch.
-7. If the user's answer about safety is unclear, ask again. Do not proceed.
+6. **How a run is stopped.** The arm has no latching emergency stop; it is a hobby servo arm on a bench and the
+   switch on its power supply is the hard stop, within reach whenever it moves. Within software: **ABORT** on the
+   demo page kills the running step, lifts the needle and parks; `evidence/descend/stop.flag` ends a long run
+   between moves; `Ctrl+C` leaves the arm wherever it is. Say so when a run looks wrong, and stop it.
+7. Do not run `DOZorin/deploy/sync.ps1`: it overwrites the robot's software for this demo.
+8. If the user's answer about safety is unclear, ask again. Do not proceed.
 
 ## Pythons
 

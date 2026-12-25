@@ -8,3 +8,5 @@ numpy<2
 opencv-python
 pillow
 huggingface_hub
+# psutil finds another program already driving the arm (tools/well_reach.py)
+psutil

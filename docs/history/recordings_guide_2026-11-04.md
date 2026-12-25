@@ -8,7 +8,7 @@ Copies are also in `evidence/tip/phone recordings/`.
 | What | Where | In git? |
 |---|---|---|
 | Page and camera videos | `evidence/tip/demo_rec_1104_<start HHMMSS>[_cams].mp4` | No, this PC only |
-| First chained picks and loops | `evidence/tip/chain_picks_1104[b-f].mp4`, `chain_wells_1104[b,c].mp4` | Yes, in commit `91c1d2c`, not pushed |
+| First chained picks and loops | `evidence/tip/chain_picks_1104[b-f].mp4`, `chain_wells_1104[b,c].mp4` | Yes, in commit an earlier commit, not pushed |
 | Phone recordings (user's) | `evidence/tip/phone recordings/202611_a` (42 files, 6.6 GB), `202611_b` (6 files) | No. Not reviewed by any agent |
 | Pick photos | `evidence/tip/pick_0_1104_<HHMMSS>.jpg`: overhead left, side right | Yes |
 | Well photos | `evidence/tip/tour_<well>_1104_<HHMMSS>.jpg` | Yes |

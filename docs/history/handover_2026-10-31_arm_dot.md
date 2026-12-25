@@ -1,7 +1,7 @@
 # Handover 2026-10-31: arm calibration, camera rig, dotting grid crossings
 
 Branch `claude/mlp-servo-tip-mapping-61ee3b` (worktree `.claude/worktrees/mlp-servo-tip-mapping-61ee3b`), pushed at
-`d4b27e4`, open as PR https://github.com/Porkchop911/ColonyPicker_Metahackathon/pull/1 (54 commits into `main`, no CI).
+an earlier commit, open as PR https://github.com/Porkchop911/ColonyPicker_Metahackathon/pull/1 (54 commits into `main`, no CI).
 Plan and results: `docs/history/plan_2026-10-30_arm_calibration.md`.
 Run everything with `.venv/Scripts/python.exe`.
 
@@ -51,7 +51,7 @@ away) and commands clamp at 999. A command after a hand rotation wound the gripp
    1000 that was crossings around y = 140-155 mm in the sheet frame), then `dot` with fresh ink.
 4. Later: more tie poses near the far crossings, `model_jab --calib`; merge PR #1 once the robot is restored.
 
-## Standing user rules (memory)
+## Working rules of that session
 
-No folders outside the repo; be brief; stop with the power switch; SAM 3.1 for targets; no open-loop low poses;
-watch long runs with a stall watchdog; roll rules above; never run `DOZorin/deploy/sync.ps1`.
+Kept together in [CLAUDE.md](../../CLAUDE.md), which is the current version; what stood here were
+notes to the assistant, not a record of the work.

@@ -1,7 +1,7 @@
 # Tools reference
 
 Every script in `tools/` and `robot/`, what it is for, how to invoke it, and whether it is the
-current path or a superseded experiment. Verified against the code at `tipcam-external` tip `b66b291`.
+current path or a superseded experiment. Verified against the code at `tipcam-external` tip an earlier commit.
 
 Interpreter: `.venv/Scripts/python.exe` (Python 3.12).
 Below, `<py>` means that interpreter, run from the repo root.
